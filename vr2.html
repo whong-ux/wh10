@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>臺中市定古蹟：張家祖廟 — 虛擬導覽整合平台</title>
+    <!-- 引入 Google Fonts：Noto Sans TC 與 Noto Serif TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+    <!-- 直接載入 Pannellum 2.5.7 CDN，確保單場景 100% 填滿外框 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.7/build/pannellum.css"/>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/pannellum@2.5.7/build/pannellum.js"></script>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#F7F5F0',      // 宣紙米白
+                        brick: '#8C3F2F',      // 古蹟紅磚赭紅
+                        'brick-light': '#B25D4A',
+                        moss: '#4A6B62',       // 青瓦苔綠
+                        ink: '#2C2A29',        // 深墨灰
+                        muted: '#666360',      // 柔和次要文字
+                        borderWarm: '#E5E0D8', // 暖灰細邊框
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                        serif: ['"Noto Serif TC"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 平滑捲動效果 */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* 簡介卡片頂部漸層飾條 */
+        .intro-top-bar {
+            background: linear-gradient(90deg, #8C3F2F, #4A6B62);
+        }
+        /* 軟性陰影 */
+        .soft-shadow {
+            box-shadow: 0 8px 24px rgba(44, 42, 41, 0.06);
+        }
+        /* 主容器寬度上限 1120px */
+        .custom-container {
+            max-width: 1120px;
+        }
+        /* 確保 Pannellum 容器與 iframe 100% 填滿外框 */
+        #panorama,
+        .tour-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-paper text-ink font-sans leading-relaxed antialiased selection:bg-brick/20 selection:text-brick">
+
+    <!-- 頂部固定導覽列 (Sticky Header) -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-borderWarm px-5 sm:px-8 py-4">
+        <div class="custom-container w-full mx-auto flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+            <!-- 左側標籤與標題 -->
+            <div class="flex items-center gap-2.5">
+                <span class="bg-brick text-white text-xs font-medium px-2.5 py-1 rounded tracking-wider shrink-0">
+                    市定古蹟
+                </span>
+                <h1 class="font-serif text-lg sm:text-xl md:text-2xl font-bold text-ink tracking-wide">
+                    臺中張家祖廟・虛擬導覽
+                </h1>
+            </div>
+            <!-- 右側快速錨點連結 -->
+            <nav class="flex items-center gap-5 sm:gap-6 text-sm sm:text-base font-medium text-muted">
+                <a href="#intro" class="hover:text-brick transition-colors py-1">古蹟簡介</a>
+                <a href="#single-scene" class="hover:text-brick transition-colors py-1">單場景導覽</a>
+                <a href="#multi-scene" class="hover:text-brick transition-colors py-1">多場景導覽</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 主要內容區 -->
+    <main class="custom-container w-full mx-auto px-4 sm:px-6 pt-8 sm:pt-10 pb-16 flex flex-col gap-8 sm:gap-10">
+
+        <!-- 第一區塊：張家祖廟簡介卡片 -->
+        <section id="intro" class="scroll-mt-24 bg-white border border-borderWarm rounded-2xl p-6 sm:p-10 soft-shadow relative overflow-hidden">
+            <div class="intro-top-bar absolute top-0 left-0 w-full h-1.5"></div>
+            
+            <span class="block text-xs font-bold text-brick tracking-widest uppercase mb-2">
+                Heritage Introduction
+            </span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink mb-5">
+                張家祖廟簡介
+            </h2>
+            
+            <p class="text-base sm:text-lg text-ink leading-8 text-justify mb-6">
+                臺中張家祖廟位於舊名「下七張犁」（今西屯區協和里一帶），為祖籍福建省漳州府平和縣馬堂田背鄉的張氏祠堂，興建於日治明治37年（1904年）。現存建築坐西朝東，為一座「兩進兩廊四護龍」的四合院祠宇建築，廟前設有寬廣的前埕、半月池與惜字亭。其格局融合中部傳統民居特色，最顯著之處在於中軸線左右兩側的建築作法與空間機能各有不同，包含祭祀空間、族人宅第與佃農住所；門廳懸有「翰林」、「進士」等清代匾額，極具歷史與文化藝術價值。
+            </p>
+
+            <!-- 資訊網格 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 bg-[#FAF9F6] border border-borderWarm rounded-xl p-5">
+                <div class="flex flex-col gap-1">
+                    <strong class="text-xs font-bold text-moss tracking-wider">地址</strong>
+                    <span class="text-sm sm:text-base text-ink">臺中市西屯區協和里安和路111號</span>
+                </div>
+                <div class="flex flex-col gap-1">
+                    <strong class="text-xs font-bold text-moss tracking-wider">開放時間</strong>
+                    <span class="text-sm sm:text-base text-ink">週二至週日 09:00–12:00、13:00–17:00（週一公休）</span>
+                </div>
+                <div class="flex flex-col gap-1">
+                    <strong class="text-xs font-bold text-moss tracking-wider">預約導覽</strong>
+                    <span class="text-sm sm:text-base text-ink">每月第2、第4個週日 10:30 及 15:30</span>
+                </div>
+                <div class="flex flex-col gap-1">
+                    <strong class="text-xs font-bold text-moss tracking-wider">聯絡電話</strong>
+                    <span class="text-sm sm:text-base text-ink">04-2358-2805</span>
+                </div>
+            </div>
+
+            <p class="mt-4 text-xs sm:text-sm text-muted text-right">
+                資料來源：臺中市政府文化局（臺中市文化資產處）
+            </p>
+        </section>
+
+        <!-- 上方卡片：Scene 01 — 單場景 360° 導覽 -->
+        <section id="single-scene" class="scroll-mt-24 bg-white border border-borderWarm rounded-2xl p-5 sm:p-8 soft-shadow">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 pb-4 mb-5 border-b border-borderWarm">
+                <div>
+                    <span class="block text-xs font-bold text-brick tracking-widest uppercase mb-1">
+                        Scene 01
+                    </span>
+                    <h2 class="font-serif text-xl sm:text-2xl font-bold text-ink">
+                        單場景 360° 導覽
+                    </h2>
+                    <p class="text-sm text-muted mt-1">
+                        透過拖曳與縮放，細覽張家祖廟單一空間的建築細節與紅磚雕飾。
+                    </p>
+                </div>
+                <a href="https://whong-ux.github.io/vr/vr1" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1.5 text-sm font-medium text-brick border border-brick px-4 py-2 rounded-lg hover:bg-brick hover:text-white transition-colors shrink-0">
+                    新視窗開啟 ↗
+                </a>
+            </div>
+
+            <!-- 內嵌 Pannellum 區域（電腦版 620px、手機版 460px） -->
+            <div class="relative w-full h-[460px] md:h-[620px] rounded-xl overflow-hidden border border-borderWarm bg-[#EFECE6]">
+                <div id="panorama"></div>
+            </div>
+
+            <p class="mt-3 text-sm text-muted flex items-center gap-2">
+                <span>💡 操作提示：在畫面中按住滑鼠左鍵（或手指滑動）可旋轉視角，滾輪可縮放遠近。</span>
+            </p>
+        </section>
+
+        <!-- 下方卡片：Scene 02 — 多場景 VR 漫遊 -->
+        <section id="multi-scene" class="scroll-mt-24 bg-white border border-borderWarm rounded-2xl p-5 sm:p-8 soft-shadow">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 pb-4 mb-5 border-b border-borderWarm">
+                <div>
+                    <span class="block text-xs font-bold text-brick tracking-widest uppercase mb-1">
+                        Scene 02
+                    </span>
+                    <h2 class="font-serif text-xl sm:text-2xl font-bold text-ink">
+                        多場景 VR 漫遊
+                    </h2>
+                    <p class="text-sm text-muted mt-1">
+                        點擊場景中的導覽熱點，自由穿梭於張家祖廟各個空間與護龍廊道。
+                    </p>
+                </div>
+                <a href="https://whong-ux.github.io/wh10/tour" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1.5 text-sm font-medium text-brick border border-brick px-4 py-2 rounded-lg hover:bg-brick hover:text-white transition-colors shrink-0">
+                    新視窗開啟 ↗
+                </a>
+            </div>
+
+            <!-- 內嵌 iframe 區域（電腦版 620px、手機版 460px） -->
+            <div class="relative w-full h-[460px] md:h-[620px] rounded-xl overflow-hidden border border-borderWarm bg-[#EFECE6]">
+                <iframe 
+                    src="https://whong-ux.github.io/wh10/tour" 
+                    title="張家祖廟 多場景虛擬導覽" 
+                    class="tour-iframe"
+                    allowfullscreen 
+                    loading="lazy">
+                </iframe>
+            </div>
+
+            <p class="mt-3 text-sm text-muted flex items-center gap-2">
+                <span>💡 操作提示：點擊場景內標示的移動圖示即可切換至不同區域，體驗完整動線。</span>
+            </p>
+        </section>
+
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="text-center py-8 px-4 text-sm text-muted border-t border-borderWarm bg-[#F1EDE5]">
+        <p>觀光媒體設計課程作品 ｜ 臺中張家祖廟 虛擬導覽整合頁面</p>
+    </footer>
+
+    <!-- 初始化 Pannellum 360° 單場景導覽 -->
+    <script>
+        window.addEventListener('DOMContentLoaded', function () {
+            try {
+                pannellum.viewer('panorama', {
+                    "type": "equirectangular",
+                    "panorama": "https://whong-ux.github.io/vr/04.jpg",
+                    "autoLoad": true
+                });
+            } catch (error) {
+                console.error('Pannellum 初始化失敗：', error);
+            }
+        });
+    </script>
+
+</body>
+</html>
